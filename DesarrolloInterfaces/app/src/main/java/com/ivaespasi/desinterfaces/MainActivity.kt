@@ -1,12 +1,12 @@
 package com.ivaespasi.desinterfaces
 
-import android.R
 import android.os.Bundle
 import android.widget.Space
 import androidx.activity.ComponentActivity
 import androidx.activity.compose.setContent
 import androidx.activity.enableEdgeToEdge
 import androidx.compose.foundation.BorderStroke
+import androidx.compose.foundation.Image
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
@@ -32,11 +32,15 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.layout.ContentScale
+import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import com.ivaespasi.desinterfaces.ui.theme.DesInterfacesTheme
+import com.ivaespasi.desinterfaces.R
 
 class MainActivity : ComponentActivity() {
     override fun onCreate(savedInstanceState: Bundle?) {
@@ -52,7 +56,10 @@ class MainActivity : ComponentActivity() {
                     //Ejer2()
                     //Ejer4()
                     //Ejer5(Modifier.padding(innerPadding))
-                    Ejer8(Modifier.padding(innerPadding))
+                    //Ejer8(Modifier.padding(innerPadding))
+                    //Ejer9(Modifier.padding(innerPadding))
+                    //EjerDados(Modifier.padding(innerPadding))
+                    tragaPerras(Modifier.padding(innerPadding))
                 }
             }
         }
@@ -228,6 +235,62 @@ fun Ejer8(modifier: Modifier = Modifier) {
         }
     }
 }
+
+@Composable
+fun Ejer9(modifier: Modifier = Modifier) {
+    val verdeFondo = Color(0xFFE8F5E9)
+    val verdePrecio = Color(0xFF2E7D32)
+    Column(
+        modifier = modifier
+            .fillMaxSize()
+            .padding(16.dp),
+        horizontalAlignment = Alignment.CenterHorizontally,
+        verticalArrangement = Arrangement.Center
+    ) {
+        // Imagen con fondo verde claro
+        Box(
+            modifier = Modifier
+                .fillMaxWidth()
+                .height(200.dp)
+                .background(verdeFondo),
+            contentAlignment = Alignment.Center
+        ) {
+            Image(
+                painter = painterResource(id = R.drawable.avatar_android),
+                contentDescription = "Auriculares inalámbricos",
+                modifier = Modifier.size(100.dp)
+            )
+        }
+        Spacer(modifier = Modifier.height(24.dp))
+
+        Text("Auriculares inalámbricos", fontSize = 24.sp, fontWeight = FontWeight.Bold)
+
+        Spacer(modifier = Modifier.height(12.dp))
+
+        Text("49.99€", fontSize = 24.sp, color = verdePrecio)
+
+        Spacer(modifier = Modifier.height(16.dp))
+
+        Text(
+            "Sonido envolvente, 30 horas de bateria y cancelación de ruido",
+            fontSize = 16.sp,
+            textAlign = TextAlign.Center,
+            modifier = Modifier.padding(horizontal = 24.dp)
+        )
+
+        Spacer(modifier = Modifier.height(24.dp))
+
+        Row(horizontalArrangement = Arrangement.spacedBy(12.dp)) {
+            Button(onClick = { }) {
+                Text("Comprar")
+            }
+            OutlinedButton(onClick = { }) {
+                Text("Favorito")
+            }
+        }
+    }
+}
+
 
 @Preview(showBackground = true)
 @Composable
