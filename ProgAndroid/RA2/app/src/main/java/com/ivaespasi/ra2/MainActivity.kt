@@ -17,6 +17,7 @@ import com.ivaespasi.ra2.ui.theme.RA2Theme
 import com.ivaespasi.ra2.up6.AppConParametros
 import com.ivaespasi.ra2.up6.AppConRutasConstantes
 import com.ivaespasi.ra2.up6.NavegacionBasica
+import com.ivaespasi.ra2.up6.practica1.AppNavegacionLogin
 
 class MainActivity : ComponentActivity() {
     override fun onCreate(savedInstanceState: Bundle?) {
@@ -29,7 +30,8 @@ class MainActivity : ComponentActivity() {
                     //PedidoPadreComida(modifier = Modifier.fillMaxSize().padding(innerPadding))
                     //NavegacionBasica(modifier = Modifier.padding(innerPadding))
                     //AppConParametros(modifier = Modifier.padding(innerPadding))
-                    AppConRutasConstantes(modifier = Modifier.padding(innerPadding))
+                    //AppConRutasConstantes(modifier = Modifier.padding(innerPadding))
+                    AppNavegacionLogin()
                 }
             }
         }
