@@ -59,4 +59,5 @@ dependencies {
     implementation(libs.constraint.layout)
     implementation("net.objecthunter:exp4j:0.4.8")
     implementation(libs.lottie.compose)
+    implementation("androidx.compose.material:material-icons-extended")
 }
