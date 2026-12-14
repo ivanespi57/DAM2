@@ -3,14 +3,14 @@ package com.XXX.api.dto;
 public class ProductoRequestDTO {
     private String nombre;
     private String descripcion;
-    private double precio;
+    private Double precio;
 
     public ProductoRequestDTO() {
     }
     // Otros constructores,
     // getters y setters
 
-    public ProductoRequestDTO(String nombre, String descripcion, double precio) {
+    public ProductoRequestDTO(String nombre, String descripcion, Double precio) {
         this.nombre = nombre;
         this.descripcion = descripcion;
         this.precio = precio;
@@ -32,7 +32,7 @@ public class ProductoRequestDTO {
         this.descripcion = descripcion;
     }
 
-    public double getPrecio() {
+    public Double getPrecio() {
         return precio;
     }
 

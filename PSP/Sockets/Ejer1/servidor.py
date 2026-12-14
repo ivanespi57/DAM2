@@ -57,3 +57,10 @@ def manejar_cliente(conn, addr):
         if alias:
             print(f"[Servidor] {alias} desconectado")
             enviar_a_todos(f"*** {alias} ha salido del chat ***")
+
+if __name__ == "__main__":
+    try:
+        with socket.socket(socket.AF_INET, socket.SOCK_STREAM) as s:
+            s.bind((HOST, PORT))
+            s.listen()
+            s.settimeout(5)

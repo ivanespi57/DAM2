@@ -30,15 +30,21 @@ public class ProductoController {
 
     // Crear un producto
     @PostMapping
-    public ResponseEntity<ProductoDTO> crear(
-            @RequestBody ProductoRequestDTO datos) {
+    public ResponseEntity<ProductoDTO> crear(@RequestBody ProductoRequestDTO datos) {
         ProductoDTO nuevo = service.crear(datos);
-        return ResponseEntity
-                .status(HttpStatus.CREATED)
-                .body(nuevo);
+        return ResponseEntity.status(HttpStatus.CREATED).body(nuevo);
     }
 
+    // Actualizar un producto
+    @PutMapping("/{id}")
+    public ProductoDTO actualizar(@PathVariable("id") Long id, @RequestBody ProductoRequestDTO datos) {
+        return service.actualizar(id, datos);
+    }
 
-
-
+    // Eliminar un producto
+    @DeleteMapping("/{id}")
+    public Map<String, Long> eliminar(@PathVariable("id") Long id) {
+        service.eliminar(id);
+        return Map.of("id", id);
+    }
 }
