@@ -10,6 +10,8 @@ import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.padding
+import androidx.compose.material3.DrawerState
+import androidx.compose.material3.DrawerValue
 import androidx.compose.material3.FabPosition
 import androidx.compose.material3.Scaffold
 import androidx.compose.material3.SnackbarHost
@@ -17,6 +19,7 @@ import androidx.compose.material3.SnackbarHostState
 import androidx.compose.material3.SnackbarResult
 import androidx.compose.material3.Text
 import androidx.compose.material3.TopAppBar
+import androidx.compose.material3.rememberDrawerState
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
@@ -36,6 +39,7 @@ import com.ivaespasi.ra2.up6.AppConRutasConstantes
 import com.ivaespasi.ra2.up6.NavegacionBasica
 import com.ivaespasi.ra2.up6.practica1.AppNavegacionLogin
 import com.ivaespasi.ra2.up7.MiFAB
+import com.ivaespasi.ra2.up7.MiModalDrawer
 import com.ivaespasi.ra2.up7.MiNavigationBar
 import com.ivaespasi.ra2.up7.MiTopAppBar
 import kotlinx.coroutines.launch
@@ -74,42 +78,40 @@ class MainActivity : ComponentActivity() {
         enableEdgeToEdge()
         setContent {
             RA2Theme() {
-                val snackbarEstadoHost = remember { SnackbarHostState() }
                 val scope = rememberCoroutineScope()
-                var activeToast by remember { mutableStateOf<Toast?>(null) }
-                val context = LocalContext.current
-                Scaffold(
-                    modifier = Modifier.fillMaxSize(),
-                    topBar = {MiTopAppBar()},
-                    snackbarHost = {SnackbarHost(hostState = snackbarEstadoHost)},
-                    floatingActionButton = {MiFAB()},
-                    floatingActionButtonPosition = FabPosition.Start,
-                    bottomBar = {MiNavigationBar()}
-                )
-                { innerPadding ->
-                    Box(
-                        modifier =
-                            Modifier.fillMaxSize().padding(innerPadding).background(Color.Cyan),
-                        contentAlignment = Alignment.Center)
-                    {
-                        Text("Esta es mi vista", modifier = Modifier.clickable{
-                            scope.launch{
-                                val result =
-                                    snackbarEstadoHost.showSnackbar(message = "Mi corrutina",actionLabel = "Deshacer")
-                                if (result == SnackbarResult.ActionPerformed) {
-                                    //Se ha pulsado "Deshacer"
-                                    val toast = Toast.makeText(context, "Se ha pulsado 'Deshacer'", Toast.LENGTH_SHORT)
-                                    activeToast = toast
-                                    toast.show()
-                                }else{
-                                    //No se ha pulsado sobre "Deshacer"
-                                    val toast = Toast.makeText(context, "No se ha pulsado 'Deshacer'", Toast.LENGTH_SHORT)
-                                    activeToast = toast
-                                    toast.show()
+                val drawerEstado: DrawerState = rememberDrawerState(initialValue = DrawerValue.Closed)
+                val snackbarEstadoHost = remember { SnackbarHostState() }
+
+                MiModalDrawer(drawerEstado) {
+                    Scaffold(
+                        modifier = Modifier.fillMaxSize(),
+                        topBar = { MiTopAppBar { scope.launch { drawerEstado.open() } } },
+                        snackbarHost = { SnackbarHost(hostState = snackbarEstadoHost) },
+                        floatingActionButton = { MiFAB() },
+                        floatingActionButtonPosition = FabPosition.Start,
+                        bottomBar = { MiNavigationBar() }
+                    ) { innerPadding ->
+                        Box(
+                            modifier = Modifier
+                                .fillMaxSize()
+                                .padding(innerPadding)
+                                .background(Color.Cyan),
+                            contentAlignment = Alignment.Center
+                        ) {
+                            Text("Esta es mi vista", modifier = Modifier.clickable {
+                                scope.launch {
+                                    val result = snackbarEstadoHost.showSnackbar(
+                                        message = "Mi corrutina",
+                                        actionLabel = "Deshacer"
+                                    )
+                                    if (result == SnackbarResult.ActionPerformed) {
+                                        // Se ha pulsado "Deshacer"
+                                    } else {
+                                        // No se ha pulsado "Deshacer"
+                                    }
                                 }
-                            }
+                            })
                         }
-                        )
                     }
                 }
             }
